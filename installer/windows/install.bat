@@ -18,8 +18,13 @@ for %%v in (9 10 11 12 13 14 15 16 17 18 19 20) do (
 )
 echo [OK] Adobe Extension Debug Mode Enabled for all Premiere Pro versions.
 
-:: 2. Target Adobe CEP Extensions Directory
-set "EXT_DIR=%APPDATA%\Adobe\CEP\extensions\PixelPro"
+:: 2. Target Adobe CEP Extensions Directory (must be com.flexultimate.ext for host core loader; displays as "Pixel Pro" in Premiere)
+set "LEGACY_PIXELPRO=%APPDATA%\Adobe\CEP\extensions\PixelPro"
+if exist "%LEGACY_PIXELPRO%" (
+    echo [*] Cleaning up previous PixelPro folder to avoid duplicate extension...
+    rmdir /S /Q "%LEGACY_PIXELPRO%" >nul 2>&1
+)
+set "EXT_DIR=%APPDATA%\Adobe\CEP\extensions\com.flexultimate.ext"
 set "BIN_DIR=%EXT_DIR%\bin"
 set "FLEX_BIN=%USERPROFILE%\.flex_gui_bin"
 set "BACKEND_DIR=%EXT_DIR%\backend"
